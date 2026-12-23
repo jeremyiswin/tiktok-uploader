@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Authorization code | ATB</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#1b1b1f;--link:#0b57d0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121214;--fg:#e8e8ea;--link:#8ab4f8}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}
+a{color:var(--link)}code{display:block;word-break:break-all;user-select:all;padding:.75rem;border:1px solid}
+</style>
+</head>
+<body>
+<h1>Authorization code</h1>
+<p id="msg">No code found. Start from the TikTok authorization link.</p>
+<code id="code" hidden></code>
+<script>
+const code = new URLSearchParams(location.search).get('code');
+if (code) {
+  document.getElementById('msg').textContent = 'Copy this code (already decoded). It expires quickly and works once.';
+  const el = document.getElementById('code');
+  el.textContent = code;
+  el.hidden = false;
+}
+</script>
+<hr>
+<p><a href="index.html">Home</a> · <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></p>
+</body>
+</html>
